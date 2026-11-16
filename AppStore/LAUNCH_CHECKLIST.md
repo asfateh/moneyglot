@@ -1,13 +1,15 @@
 # Moneyglot launch checklist
 
-## Status — November 13, 2026
+## Status — November 16, 2026
 
-**Version 1.0 (build 3) + Moneyglot Pro group + Pro Monthly subscription resubmitted for App Review** (Waiting for Review).
+**Version 1.0 (build 4), free with no in-app purchases, submitted for App Review** (Waiting for Review). The subscription is not part of this submission.
 
 - Nov 12: first submission (build 2). App Review replied with *Guideline 2.1 – Information Needed* (screen recording on a physical device plus purpose, access, external services, regional differences and regulation).
-- Nov 13: answered in the App Review Notes (text in `REVIEW_NOTES.md`), attached a screen recording from two physical iPhones (kept out of this repo because it shows personal account details), switched to build 3 and clicked Update Review.
+- Nov 13: answered in the App Review Notes, attached a screen recording, switched to build 3 and clicked Update Review.
 - Build 3: if Apple's on-device model declines the request, the AI plan is built from the smart insights and labelled as such, instead of showing an error.
-- Price: Free app; Pro Monthly $2.49/month with a 1-week free trial
+- Nov 16: decided to launch free first. Cancelled the build 3 submission, and submitted build 4 alone with new notes (`REVIEW_NOTES.md`), listing text, screenshots 4–5 and a 2-minute recording on build 4 (kept out of this repo because it shows the phone's Home Screen).
+- Build 4: `AppFeatures.subscriptions` and `AppFeatures.aiPlan` are `false`, so Insights is free and the AI plan is hidden.
+- Price: Free. The Moneyglot Pro group and Pro Monthly ($2.49/month, 1-week free trial) stay in App Store Connect for 1.1.
 - Availability: 174 countries/regions (China mainland removed — needs an ICP filing number)
 - App Privacy: Data Not Collected · Age rating: 4+ · Content rights: third-party content with rights
 - Paid Apps Agreement, bank account and tax forms: Active
@@ -15,7 +17,7 @@
 ### Open items
 - [ ] **EU (27 countries):** account is still a DSA *non-trader*, so the app isn't offered in the EU. Switching to trader failed at SMS verification ("codes can't be sent to this phone number"). Retry later or with another number, or ask Apple Developer Support.
 - [x] **TestFlight:** sandbox purchase and Pro Insights tested on real iPhones (an internal tester was added with a newer, Apple Intelligence iPhone).
-- [ ] **AI plan on iOS 27 (v1.1):** the on-device model on iOS 27.2 currently declines the finance prompt, so those users get the insights-based plan. Try prompt tuning on the device, or consider a cloud model.
+- [ ] **Moneyglot Pro (v1.1):** make the AI plan work on iOS 27 (its on-device model declines the finance prompt; try prompt tuning on the device, or a cloud model), then set both `AppFeatures` switches to `true` and submit the subscription together with the 1.1 version.
 - [ ] Watch App Review messages and answer any further questions.
 - [ ] After approval: release (automatic), then watch Ratings & Reviews and crash reports.
 

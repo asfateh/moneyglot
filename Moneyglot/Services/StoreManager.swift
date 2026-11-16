@@ -18,15 +18,18 @@ final class StoreManager {
     var debugProUnlocked = UserDefaults.standard.bool(forKey: "debugProUnlocked") {
         didSet { UserDefaults.standard.set(debugProUnlocked, forKey: "debugProUnlocked") }
     }
-    var hasPro: Bool { isSubscribed || debugProUnlocked }
+    /// Whether the Pro features are unlocked. Always true while subscriptions are switched off, because then everything is free.
+    var hasPro: Bool { !AppFeatures.subscriptions || isSubscribed || debugProUnlocked }
     #else
-    var hasPro: Bool { isSubscribed }
+    /// Whether the Pro features are unlocked. Always true while subscriptions are switched off, because then everything is free.
+    var hasPro: Bool { !AppFeatures.subscriptions || isSubscribed }
     #endif
 
     var proProduct: Product? { products.first { $0.id == Self.proMonthlyID } }
 
     /// Loads products and entitlements and starts listening for renewals, refunds and Ask to Buy approvals.
     func start() async {
+        guard AppFeatures.subscriptions else { return }
         if updatesTask == nil {
             updatesTask = Task { [weak self] in
                 for await result in Transaction.updates {

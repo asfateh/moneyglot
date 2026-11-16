@@ -22,14 +22,31 @@ struct InsightsView: View {
                 VStack(spacing: 16) {
                     if store.hasPro {
                         if readiness.isReady {
-                            AICoachCard(financials: financials, insights: insights)
+                            if AppFeatures.aiPlan {
+                                AICoachCard(financials: financials, insights: insights)
+                            }
                             if !insights.isEmpty {
-                                Text("Smart insights · \(financials.periodLabel)")
-                                    .font(.headline)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.top, 4)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Smart insights · \(financials.periodLabel)")
+                                        .font(.headline)
+                                    if !AppFeatures.aiPlan {
+                                        Text("Based on your monthly averages in \(financials.currency). They update as you add entries.")
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.top, AppFeatures.aiPlan ? 4 : 0)
+                            } else if !AppFeatures.aiPlan {
+                                AllClearCard()
                             }
                             ForEach(insights) { InsightCard(insight: $0, currency: reportCurrency) }
+                            if !AppFeatures.aiPlan {
+                                Text("Insights are for information only and aren't financial advice.")
+                                    .font(.caption2)
+                                    .foregroundStyle(.tertiary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         } else {
                             ReadinessCard(readiness: readiness)
                         }
@@ -44,7 +61,7 @@ struct InsightsView: View {
             .background(Theme.pageBackground)
             .navigationTitle("Insights")
             .toolbar {
-                if store.hasPro {
+                if AppFeatures.subscriptions && store.hasPro {
                     ToolbarItem(placement: .topBarTrailing) {
                         Text("PRO")
                             .font(.caption.weight(.heavy))
@@ -185,6 +202,25 @@ struct InsightCard: View {
                 }
             }
         }
+        .card()
+    }
+}
+
+private struct AllClearCard: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: "checkmark.seal.fill")
+                .font(.title3)
+                .foregroundStyle(.green)
+                .frame(width: 32)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Nothing needs your attention").font(.subheadline.weight(.semibold))
+                Text("Your income, loans and spending look balanced. New insights appear here as you add entries.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
 }

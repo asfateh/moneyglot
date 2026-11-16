@@ -47,22 +47,24 @@ struct SettingsView: View {
                     }
                 }
 
-                Section {
-                    if store.hasPro {
-                        LabeledContent("Status") {
-                            Label("Active", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                if AppFeatures.subscriptions {
+                    Section {
+                        if store.hasPro {
+                            LabeledContent("Status") {
+                                Label("Active", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                            }
+                            Button("Manage subscription") { showingManageSubscription = true }
+                        } else {
+                            Button { showingPaywall = true } label: {
+                                Label("Upgrade to Pro", systemImage: "sparkles")
+                            }
                         }
-                        Button("Manage subscription") { showingManageSubscription = true }
-                    } else {
-                        Button { showingPaywall = true } label: {
-                            Label("Upgrade to Pro", systemImage: "sparkles")
-                        }
+                        Button("Restore purchases") { Task { await store.restore() } }
+                    } header: {
+                        Text("Moneyglot Pro")
+                    } footer: {
+                        Text("AI savings plan and smart insights.")
                     }
-                    Button("Restore purchases") { Task { await store.restore() } }
-                } header: {
-                    Text("Moneyglot Pro")
-                } footer: {
-                    Text("AI savings plan and smart insights.")
                 }
 
                 Section("Your data") {
@@ -138,7 +140,9 @@ private struct DeveloperSection: View {
         @Bindable var store = store
         Section {
             Button("Load sample data") { SampleData.load(into: modelContext) }
-            Toggle("Unlock Pro", isOn: $store.debugProUnlocked)
+            if AppFeatures.subscriptions {
+                Toggle("Unlock Pro", isOn: $store.debugProUnlocked)
+            }
         } header: {
             Text("Developer")
         } footer: {

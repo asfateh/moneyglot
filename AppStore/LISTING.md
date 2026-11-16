@@ -8,18 +8,18 @@ Copy these into App Store Connect › your app › App Store tab. Character limi
 | **Subtitle** | Track spending in any currency | 30 |
 | **Category** | Primary: Finance · Secondary: Productivity | — |
 | **Age rating** | 4+ (answer "None" to every content question) | — |
-| **Price** | Free (with in-app subscription) | — |
+| **Price** | Free, no in-app purchases (the Moneyglot Pro subscription is planned for 1.1) | — |
 | **Bundle ID** | com.moneyglot.app | — |
 | **SKU** | MONEYGLOT-IOS-001 | — |
 
 ## Promotional text (170)
 
-New: your private AI money coach. Moneyglot Pro studies your income, loans and spending in every currency and shows you exactly where to save.
+Free smart insights: Moneyglot spots spending spikes, heavy debt and costly foreign card fees across every currency you use, and shows what each fix could save.
 
 ## Keywords (100, comma-separated, no spaces)
 
 ```
-budget,multi,converter,mortgage,loan,bills,travel,expat,savings,money,finance,exchange,fx,income,ai
+budget,multi,converter,mortgage,loan,bills,travel,expat,savings,money,finance,exchange,fx,income
 ```
 
 ## Description (4000)
@@ -53,18 +53,17 @@ CLEAR REPORTS
 • See which currencies you paid in
 • Export any report to CSV
 
-MONEYGLOT PRO — YOUR AI MONEY COACH
-• A personal savings plan written for your real numbers
-• Smart insights: spending spikes, debt load, housing costs, subscriptions and foreign card fees
-• Powered by Apple Intelligence, on your iPhone — your data never leaves it
+SMART INSIGHTS
+• See when a spending category suddenly jumps
+• Check your debt payments and housing costs against common guidelines
+• Find subscriptions to trim and foreign card fees you can avoid
+• Each tip shows roughly how much it could save you every month
 
 PRIVATE BY DESIGN
 • No account, no ads, no tracking
 • Your data stays on your iPhone
 
-Moneyglot Pro is an optional auto-renewable monthly subscription. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel any time in your Apple Account settings.
-
-The AI plan requires an iPhone that supports Apple Intelligence. Suggestions are for information only and are not financial advice.
+Insights are for information only and are not financial advice.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://asfateh.github.io/moneyglot/privacy.html
@@ -78,9 +77,11 @@ Privacy Policy: https://asfateh.github.io/moneyglot/privacy.html
 
 ## App Privacy ("nutrition label")
 
-Answer **"No, we do not collect data from this app."** The app has no accounts, analytics or ads; entries stay on device; the AI runs on device; the exchange-rate request contains no user data.
+Answer **"No, we do not collect data from this app."** The app has no accounts, analytics or ads; entries stay on device; insights are calculated on device; the exchange-rate request contains no user data.
 
-## In-app purchase: subscription
+## In-app purchase: subscription (planned for 1.1, not in 1.0)
+
+Created in App Store Connect but not shipped with 1.0. To bring it back, set `AppFeatures.subscriptions` to `true` and submit the subscription together with the new app version.
 
 | Field | Value |
 |---|---|
@@ -94,12 +95,10 @@ Answer **"No, we do not collect data from this app."** The app has no accounts, 
 | Description | AI savings plan and smart insights |
 | Review screenshot | Screenshot of the paywall (Insights tab › Start free trial) |
 
-## Review notes (paste into "Notes" for App Review)
+## Review notes
 
-```
-Moneyglot works without an account. To see the premium feature, tap the Insights tab and start the subscription (sandbox). The AI savings plan uses Apple's on-device Foundation Models framework and requires an Apple Intelligence-capable device with Apple Intelligence enabled; on other devices the app shows rule-based insights instead. To see everything quickly on a fresh install, tap "Explore with sample data" on the Overview or Insights tab; it loads seven months of multi-currency demo entries.
-```
+The full App Review notes for 1.0 (answers to Apple's Guideline 2.1 questions) are in `REVIEW_NOTES.md`. Paste them into App Review Information › Notes.
 
 ## Screenshots
 
-Required: 6.9" iPhone (1320 × 2868 or 1290 × 2796). Generated screenshots are in `AppStore/screenshots/`.
+Required: 6.9" iPhone (1320 × 2868 or 1290 × 2796). Generated screenshots are in `AppStore/screenshots/` (6.3" versions in `6.3-inch/`).

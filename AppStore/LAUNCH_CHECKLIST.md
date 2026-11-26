@@ -9,6 +9,7 @@
 - Build 3: if Apple's on-device model declines the request, the AI plan is built from the smart insights and labelled as such, instead of showing an error.
 - Nov 16: decided to launch free first. Cancelled the build 3 submission, and submitted build 4 alone with new notes (`REVIEW_NOTES.md`), listing text, screenshots 4–5 and a 2-minute recording on build 4 (kept out of this repo because it shows the phone's Home Screen).
 - Build 4: `AppFeatures.subscriptions` and `AppFeatures.aiPlan` are `false`, so Insights is free and the AI plan is hidden.
+- Nov 26: still Waiting for Review after 10 days, with no message from Apple. Many developers report similar delays since October. Sent an App Review Status request through Contact Us (case ID 103025563843). Don't cancel and resubmit, which resets the queue.
 - Price: Free. The Moneyglot Pro group and Pro Monthly ($2.49/month, 1-week free trial) stay in App Store Connect for 1.1.
 - Availability: 174 countries/regions (China mainland removed — needs an ICP filing number)
 - App Privacy: Data Not Collected · Age rating: 4+ · Content rights: third-party content with rights
